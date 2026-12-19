@@ -1,0 +1,57 @@
+# Test fixture of the router (Phase 2 contract section 2), with extra rules for the tests.
+version = 1
+fallback_domain = "code"
+min_techniques = 2
+max_techniques = 4
+always = ["DevilsAdvocate"]
+
+[domains.architecture]
+techniques = ["DevilsAdvocate", "PreMortem", "StressTest", "FirstPrinciples"]
+[domains.code]
+techniques = ["DevilsAdvocate", "EdgeCaseFuzzing", "RedTeam", "Scamper"]
+[domains.uiux]
+techniques = ["DevilsAdvocate", "SixHats", "Rolestorming"]
+[domains.prompt-agent]
+techniques = ["DevilsAdvocate", "RedTeam", "PreMortem"]
+[domains.business]
+techniques = ["DevilsAdvocate", "WizardOfOz", "SixHats"]
+
+[additions]
+milestone = "ReversePrdAudit"
+domain_detail = "DomainExpert"
+
+[[rules]]
+priority = 10
+domain = "uiux"
+path_suffix = [".tsx", ".jsx", ".vue", ".svelte", ".css", ".scss", ".html"]
+
+[[rules]]
+priority = 15
+domain = "business"
+path_contains = ["tie-case"]
+
+[[rules]]
+priority = 15
+domain = "architecture"
+path_contains = ["tie-case"]
+
+[[rules]]
+priority = 20
+domain = "prompt-agent"
+path_contains = ["prompts/"]
+content_words = ["system prompt"]
+
+[[rules]]
+priority = 30
+domain = "business"
+content_words = ["revenue", "pricing plan"]
+
+[[rules]]
+priority = 40
+domain = "architecture"
+content_words = ["architecture decision", "component diagram"]
+
+[[rules]]
+priority = 50
+domain = "code"
+path_suffix = [".rs", ".py"]

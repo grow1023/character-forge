@@ -1,0 +1,29 @@
+# ULTRON critic settings. Copy this folder to your ULTRON_HOME and edit the paths.
+# The core only reads this file. Each value below is required unless marked optional.
+version = 1
+
+[limits]
+max_artifact_bytes = 200000
+max_reply_bytes = 200000
+max_request_bytes = 260000
+
+[pass]
+score = 88                  # pass line: no CRITICAL finding and a score of 88 or more
+score_not_independent = 88  # used when no critic of a different model family exists
+
+[loop]
+max_loops = 3               # after 3 loops without a pass, the decision goes to a person
+min_delta = 3
+low_delta_streak = 2
+
+# Optional: check the exported ontology with the bundled checker.
+[export_check]
+cmd = ["/usr/bin/python3", "-I", "/ABSOLUTE/PATH/TO/character-forge/critic/tools/onto_check.py"]
+timeout_sec = 30
+on_fail = "report"
+
+# One entry per critic. The core picks the first family that differs from the worker agent.
+[[critics]]
+family = "claude"
+cmd = ["/ABSOLUTE/PATH/TO/character-forge/critic/ultron-critics/bin/critic-claude.sh"]
+timeout_sec = 180

@@ -1,0 +1,44 @@
+{
+  "character": "Voidy",
+  "run": "example-2026-12-15",
+  "note": "Example only. The media are real Voidy renders. The checks below are the ones this run would record; the example does not re-run them.",
+  "stages": [
+    {
+      "id": "concept",
+      "title": "원화",
+      "tool": "브랜드 2D 스프라이트",
+      "ask": "3D로 옮길 기준 그림이 맞습니까? 눈 모양, 몸 비율, 색이 브랜드 캐릭터와 같아야 합니다.",
+      "media": ["media/concept-sprite.webp"],
+      "checks": []
+    },
+    {
+      "id": "mesh",
+      "title": "3D 형태와 털",
+      "tool": "Blender (Python으로 형태와 털 생성)",
+      "ask": "정면에서 원화와 같은 인상입니까? 털이 눈을 덮거나 얼룩지지 않습니까?",
+      "media": ["media/fur-render.jpg"],
+      "checks": [
+        {"name": "glb_inspect", "pass": true, "detail": "예시: 메시와 재질이 있고 삼각형 수가 한도 안"}
+      ]
+    },
+    {
+      "id": "motion",
+      "title": "동작과 표정",
+      "tool": "Blender 리그 + pose_sweep",
+      "ask": "팔이 서로 뚫고 지나가거나 눈꺼풀이 눈을 파고드는 장면이 있습니까? 가장 큰 자세에서 확인하십시오.",
+      "media": ["media/acting.mp4"],
+      "checks": [
+        {"name": "pose_sweep", "pass": true, "detail": "예시: 같은 카메라로 중립·극단 자세 렌더, 극단 프레임을 검토 목록에 올림"}
+      ],
+      "critic": {"verdict": "Passed", "summary": "예시: 다른 계열 모델이 팔 교차와 눈꺼풀 교차를 다시 확인하라고 지적"}
+    },
+    {
+      "id": "speech",
+      "title": "말하기",
+      "tool": "음성 파일 + 입 모양 구동",
+      "ask": "입 모양이 소리와 맞습니까? 입을 다물어야 하는 소리에서 입이 닫힙니까? 소리를 켜고 보십시오.",
+      "media": ["media/speech.mp4"],
+      "checks": []
+    }
+  ]
+}

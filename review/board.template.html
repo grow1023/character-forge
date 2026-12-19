@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title><!--TITLE--> · 사람 검수판</title>
+<!-- Sun/moon theme switch: spring physics adapted from DesignBookmark Motion "Toggle switch"
+     (https://designbookmark.com/motion). No dependencies. -->
+<script>
+  (() => {
+    const STORAGE_KEY = 'character-forge-theme';
+    let saved = null;
+    try { saved = localStorage.getItem(STORAGE_KEY); } catch {}
+    document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' ? saved : 'light';
+  })();
+</script>
+<style>
+:root{--bg:#f4f3ef;--panel:#fff;--ink:#17181a;--muted:#55575c;--line:#d6d4cc;--ok:#1d6b45;--bad:#a8211a;--ok-soft:#dcefe4;--bad-soft:#f3dedb;
+  --track:#d9d9d4;--track-on:#2c3550;--knob:#fff;--sun:#a65f00;--moon:#e8ecff;--focus:#2457d6}
+:root[data-theme="dark"]{--bg:#0f1012;--panel:#17191c;--ink:#ecebe7;--muted:#a6a8ad;--line:#30333a;--ok:#6fd19c;--bad:#ff6a5e;--ok-soft:#163324;--bad-soft:#3a1d1b;
+  --track:#3a3a3f;--track-on:#3c4a78;--knob:#1f1f24;--sun:#ffb340;--moon:#dfe5ff;--focus:#8fb0ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
+h1,h2{text-wrap:balance}
+p{text-wrap:pretty}
+.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px 24px;background:var(--bg);border-bottom:1px solid var(--line)}
+.top h1{margin:0;font-size:21px;flex:1 1 220px}
+.status{font-size:15px;color:var(--muted)}
+.btn{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.btn:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{max-width:1180px;margin:0 auto;padding:20px 24px 80px;display:flex;flex-direction:column;gap:22px}
+.intro{margin:0;color:var(--muted)}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.stage header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.stage h2{margin:0;font-size:21px}
+.n{font-weight:700;color:var(--muted)}
+.tool{font-size:14px;color:var(--muted);margin-left:auto}
+.ask{margin:0}
+.media{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,360px));gap:10px}
+.media img,.media video{width:100%;max-height:420px;object-fit:contain;border-radius:10px;border:1px solid var(--line);background:#fff;image-rendering:auto}
+.media img[src$=".webp"]{image-rendering:pixelated}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.checks li b{margin-right:6px}
+.checks li span{margin-left:8px;color:var(--muted)}
+.checks .ok b{color:var(--ok)}.checks .bad b{color:var(--bad)}
+.critic{margin:0;font-size:15px}
+fieldset{border:0;margin:0;padding:0;display:flex;gap:18px;flex-wrap:wrap}
+legend{font-weight:700;margin-bottom:4px;padding:0}
+fieldset label{display:flex;gap:6px;align-items:center;min-height:44px;cursor:pointer}
+.stage[data-state="approve"]{background:var(--ok-soft)}
+.stage[data-state="reject"]{background:var(--bad-soft)}
+.note-l{font-weight:700;font-size:15px}
+textarea{font:inherit;width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);color:var(--ink);resize:vertical}
+.theme-sw{position:relative;width:60px;height:34px;flex:none;border:0;padding:0;border-radius:17px;background:var(--track);cursor:pointer}
+.theme-sw:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.theme-sw i{position:absolute;left:3px;top:3px;width:28px;height:28px;border-radius:14px;background:var(--knob);box-shadow:0 1px 3px rgb(0 0 0/.25);display:grid;place-items:center;will-change:transform,width}
+.theme-sw svg{position:absolute;width:16px;height:16px;transition:opacity .2s,transform .3s}
+.theme-sw .sun{color:var(--sun)}.theme-sw .moon{color:var(--moon)}
+.theme-sw[aria-checked="true"] .sun,.theme-sw[aria-checked="false"] .moon{opacity:0;transform:rotate(-90deg) scale(.5)}
+@media (prefers-reduced-motion: reduce){.theme-sw svg{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1><!--TITLE--> · 사람 검수판</h1>
+  <span class="status" id="status" role="status"></span>
+  <button type="button" class="btn" id="btnExport">결정 내보내기 (decisions.json)</button>
+  <button type="button" class="theme-sw" role="switch" aria-checked="false" aria-label="다크 테마로 전환" title="다크 테마로 전환">
+    <i>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><title>라이트</title><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><title>다크</title><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+    </i>
+  </button>
+</header>
+<main>
+  <p class="intro">단계마다 그림과 자동 검사 결과를 보고 승인, 반려, 보류 가운데 하나를 고르십시오. 반려할 때는 메모에 고칠 점을 적어 주십시오. 입력은 이 브라우저에 자동 저장됩니다. 끝나면 “결정 내보내기”로 받은 decisions.json을 이 폴더에 두고 에이전트에게 이어서 하라고 말하면 됩니다.</p>
+<!--STAGES-->
+</main>
+<script>
+(() => {
+  const STORAGE_KEY = 'character-forge-theme';
+  const root = document.documentElement, sw = document.querySelector('.theme-sw');
+  const knob = sw.firstElementChild;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const S = (x, k, c) => ({ x, v: 0, t: x, k, c: reduce ? 2 * Math.sqrt(k) : c });
+  const step = (s, dt) => { s.v += (-s.k * (s.x - s.t) - s.c * s.v) * dt; s.x += s.v * dt; };
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  let dark = root.dataset.theme === 'dark';
+  const p = S(dark ? 1 : 0, 320, 18), w = S(0, 300, 20);
+  function sync() {
+    sw.setAttribute('aria-checked', String(dark));
+    const label = dark ? '라이트 테마로 전환' : '다크 테마로 전환';
+    sw.setAttribute('aria-label', label); sw.title = label;
+  }
+  function render() {
+    const grow = clamp(w.x, 0, 1) * 10, x = p.x * 26, q = clamp(p.x, 0, 1);
+    knob.style.width = (28 + grow).toFixed(2) + 'px';
+    knob.style.transform = `translateX(${(dark ? x - grow * q : x).toFixed(2)}px)`;
+    sw.style.background = `color-mix(in srgb, var(--track-on) ${(q * 100).toFixed(1)}%, var(--track))`;
+  }
+  let raf = 0, last = 0;
+  function frame(now) {
+    const dt = Math.min((now - last) / 1000, 1 / 30); last = now;
+    for (let i = 0; i < 4; i++) { step(p, dt / 4); step(w, dt / 4); }
+    render();
+    const settled = Math.abs(p.x - p.t) < 1e-3 && Math.abs(p.v) < 1e-3 && Math.abs(w.x) < 1e-3 && Math.abs(w.v) < 1e-3;
+    if (settled) { p.x = p.t; w.x = 0; render(); raf = 0; } else raf = requestAnimationFrame(frame);
+  }
+  const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  sw.addEventListener('click', () => {
+    dark = !dark; root.dataset.theme = dark ? 'dark' : 'light'; sync();
+    p.t = dark ? 1 : 0; w.t = 0; w.v = reduce ? 0 : 60; kick();
+    try { localStorage.setItem(STORAGE_KEY, root.dataset.theme); } catch {}
+  });
+  sync(); render();
+})();
+
+(() => {
+  const META = /*META*/null;
+  const KEY = 'character-forge-review:' + META.character + ':' + META.run;
+  const status = document.getElementById('status');
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { saved = {}; }
+  const stages = [...document.querySelectorAll('.stage')];
+  function collect() {
+    const out = {};
+    for (const s of stages) {
+      const r = s.querySelector('input[type=radio]:checked');
+      out[s.dataset.id] = { decision: r ? r.value : '', note: s.querySelector('textarea').value };
+    }
+    return out;
+  }
+  function paint() {
+    const d = collect();
+    let done = 0;
+    for (const s of stages) { s.dataset.state = d[s.dataset.id].decision; if (d[s.dataset.id].decision) done++; }
+    status.textContent = `${stages.length}단계 중 ${done}단계 결정`;
+    return d;
+  }
+  function save() {
+    const d = paint();
+    try { localStorage.setItem(KEY, JSON.stringify(d)); } catch { status.textContent += ' · 자동 저장 실패(내보내기는 가능)'; }
+  }
+  for (const s of stages) {
+    const v = saved[s.dataset.id] || {};
+    const r = s.querySelector(`input[value="${v.decision}"]`);
+    if (r) r.checked = true;
+    s.querySelector('textarea').value = v.note || '';
+    s.addEventListener('change', save);
+    s.querySelector('textarea').addEventListener('input', save);
+  }
+  paint();
+  function build() {
+    const d = collect();
+    return {
+      character: META.character, run: META.run, reviewed_at: new Date().toISOString(),
+      stages: META.stages.map(id => ({ id, decision: d[id].decision || 'pending', note: d[id].note }))
+    };
+  }
+  document.getElementById('btnExport').addEventListener('click', () => {
+    const missing = build().stages.filter(s => s.decision === 'reject' && !s.note.trim());
+    if (missing.length) { status.textContent = `반려한 단계(${missing.map(s => s.id).join(', ')})에 메모를 적어 주십시오`; return; }
+    const blob = new Blob([JSON.stringify(build(), null, 2) + '\n'], { type: 'application/json' });
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: 'decisions.json' });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  window.__board = { build };
+})();
+</script>
+</body>
+</html>

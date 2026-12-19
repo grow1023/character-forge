@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+target/
+.target/
+*.blend1
+RUN*/
+.verify*
+examples/voidy/board.html
+examples/voidy/decisions.json

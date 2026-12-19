@@ -1,0 +1,218 @@
+{
+ "taxonomy": "cwe-699",
+ "view": "CWE-699 Software Development",
+ "version": "page-2026-10-28",
+ "version_note": "The saved page gives no CWE release number. The value is the date of the line \"Page Last Updated: Oct 28, 2026\".",
+ "source": "https://cwe.mitre.org/data/definitions/699.html",
+ "terms": "https://cwe.mitre.org/about/termsofuse.html",
+ "fetched": "2026-12-09",
+ "copyright": "Copyright © 2006–2026, The MITRE Corporation. CWE, CWSS, CWRAF, and the CWE logo are trademarks of The MITRE Corporation.",
+ "license": "CWE™ is free to use by any organization or individual for any research, development, and/or commercial purposes, per these CWE Terms of Use. Accordingly, The MITRE Corporation hereby grants you a non-exclusive, royalty-free license to use CWE for research, development, and commercial purposes. Any copy you make for such purposes is authorized on the condition that you reproduce MITRE’s copyright designation and this license in any such copy. CWE is a trademark of The MITRE Corporation. Please contact cwe@mitre.org if you require further clarification on this issue.",
+ "categories": [
+  {
+   "id": "1228",
+   "name": "API / Function Errors",
+   "summary": "Weaknesses in this category are related to the use of built-in functions or external APIs."
+  },
+  {
+   "id": "1210",
+   "name": "Audit / Logging Errors",
+   "summary": "Weaknesses in this category are related to audit-based components of a software system. Frequently these deal with logging user activities in order to identify undesired access and modifications to the system. The weaknesses in this category could lead to a degradation of the quality of the audit capability if they are not addressed."
+  },
+  {
+   "id": "1211",
+   "name": "Authentication Errors",
+   "summary": "Weaknesses in this category are related to authentication components of a system. Frequently these deal with the ability to verify that an entity is indeed who it claims to be. If not addressed when designing or implementing a software system, these weaknesses could lead to a degradation of the quality of the authentication capability."
+  },
+  {
+   "id": "1212",
+   "name": "Authorization Errors",
+   "summary": "Weaknesses in this category are related to authorization components of a system. Frequently these deal with the ability to enforce that agents have the required permissions before performing certain operations, such as modifying data. If not addressed when designing or implementing a software system, these weaknesses could lead to a degradation of the quality of the authorization capability."
+  },
+  {
+   "id": "1006",
+   "name": "Bad Coding Practices",
+   "summary": "Weaknesses in this category are related to coding practices that are deemed unsafe and increase the chances that an exploitable vulnerability will be present in the application. These weaknesses do not directly introduce a vulnerability, but indicate that the product has not been carefully developed or maintained. If a program is complex, difficult to maintain, not portable, or shows evidence of neglect, then there is a higher likelihood that weaknesses are buried in the code."
+  },
+  {
+   "id": "438",
+   "name": "Behavioral Problems",
+   "summary": "Weaknesses in this category are related to unexpected behaviors from code that an application uses."
+  },
+  {
+   "id": "840",
+   "name": "Business Logic Errors",
+   "summary": "Weaknesses in this category identify some of the underlying problems that commonly allow attackers to manipulate the business logic of an application. Errors in business logic can be devastating to an entire application. They can be difficult to find automatically, since they typically involve legitimate use of the application's functionality. However, many business logic errors can exhibit patterns that are similar to well-understood implementation and design weaknesses."
+  },
+  {
+   "id": "417",
+   "name": "Communication Channel Errors",
+   "summary": "Weaknesses in this category are related to improper handling of communication channels and access paths. These weaknesses include problems in creating, managing, or removing alternate channels and alternate paths. Some of these can overlap virtual file problems and are commonly used in &#34;bypass&#34; attacks, such as those that exploit authentication errors."
+  },
+  {
+   "id": "1226",
+   "name": "Complexity Issues",
+   "summary": "Weaknesses in this category are associated with things being overly complex."
+  },
+  {
+   "id": "557",
+   "name": "Concurrency Issues",
+   "summary": "Weaknesses in this category are related to concurrent use of shared resources."
+  },
+  {
+   "id": "255",
+   "name": "Credentials Management Errors",
+   "summary": "Weaknesses in this category are related to the management of credentials."
+  },
+  {
+   "id": "310",
+   "name": "Cryptographic Issues",
+   "summary": "Weaknesses in this category are related to the design and implementation of data confidentiality and integrity. Frequently these deal with the use of encoding techniques, encryption libraries, and hashing algorithms. The weaknesses in this category could lead to a degradation of the quality data if they are not addressed."
+  },
+  {
+   "id": "320",
+   "name": "Key Management Errors",
+   "summary": "Weaknesses in this category are related to errors in the management of cryptographic keys."
+  },
+  {
+   "id": "1214",
+   "name": "Data Integrity Issues",
+   "summary": "Weaknesses in this category are related to a software system's data integrity components. Frequently these deal with the ability to ensure the integrity of data, such as messages, resource files, deployment files, and configuration files. The weaknesses in this category could lead to a degradation of data integrity quality if they are not addressed."
+  },
+  {
+   "id": "19",
+   "name": "Data Processing Errors",
+   "summary": "Weaknesses in this category are typically found in functionality that processes data. Data processing is the manipulation of input to retrieve or save information."
+  },
+  {
+   "id": "137",
+   "name": "Data Neutralization Issues",
+   "summary": "Weaknesses in this category are related to the creation or neutralization of data using an incorrect format."
+  },
+  {
+   "id": "1225",
+   "name": "Documentation Issues",
+   "summary": "Weaknesses in this category are related to the documentation provided to support, create, or analyze a product."
+  },
+  {
+   "id": "1219",
+   "name": "File Handling Issues",
+   "summary": "Weaknesses in this category are related to the handling of files within a software system. Files, directories, and folders are so central to information technology that many different weaknesses and variants have been discovered."
+  },
+  {
+   "id": "1227",
+   "name": "Encapsulation Issues",
+   "summary": "Weaknesses in this category are related to issues surrounding the bundling of data with the methods intended to operate on that data."
+  },
+  {
+   "id": "389",
+   "name": "Error Conditions, Return Values, Status Codes",
+   "summary": "This category includes weaknesses that occur if a function does not generate the correct return/status code, or if the application does not handle all possible return/status codes that could be generated by a function. This type of problem is most often found in conditions that are rarely encountered during the normal operation of the product. Presumably, most bugs related to common conditions are found and eliminated during development and testing. In some cases, the attacker can directly control or influence the environment to trigger the rare conditions."
+  },
+  {
+   "id": "569",
+   "name": "Expression Issues",
+   "summary": "Weaknesses in this category are related to incorrectly written expressions within code."
+  },
+  {
+   "id": "429",
+   "name": "Handler Errors",
+   "summary": "Weaknesses in this category are related to improper management of handlers."
+  },
+  {
+   "id": "199",
+   "name": "Information Management Errors",
+   "summary": "Weaknesses in this category are related to improper handling of sensitive information."
+  },
+  {
+   "id": "452",
+   "name": "Initialization and Cleanup Errors",
+   "summary": "Weaknesses in this category occur in behaviors that are used for initialization and breakdown."
+  },
+  {
+   "id": "1215",
+   "name": "Data Validation Issues",
+   "summary": "Weaknesses in this category are related to a software system's components for input validation, output validation, or other kinds of validation. Validation is a frequently-used technique for ensuring that data conforms to expectations before it is further processed as input or output. There are many varieties of validation (see CWE-20, which is just for input validation). Validation is distinct from other techniques that attempt to modify data before processing it, although developers may consider all attempts to product &#34;safe&#34; inputs or outputs as some kind of validation. Regardless, validation is a powerful tool that is often used to minimize malformed data from entering the system, or indirectly avoid code injection or other potentially-malicious patterns when generating output. The weaknesses in this category could lead to a degradation of the quality of data flow in a system if they are not addressed."
+  },
+  {
+   "id": "1216",
+   "name": "Lockout Mechanism Errors",
+   "summary": "Weaknesses in this category are related to a software system's lockout mechanism. Frequently these deal with scenarios that take effect in case of multiple failed attempts to access a given resource. The weaknesses in this category could lead to a degradation of access to system assets if they are not addressed."
+  },
+  {
+   "id": "1218",
+   "name": "Memory Buffer Errors",
+   "summary": "Weaknesses in this category are related to the handling of memory buffers within a software system."
+  },
+  {
+   "id": "189",
+   "name": "Numeric Errors",
+   "summary": "Weaknesses in this category are related to improper calculation or conversion of numbers."
+  },
+  {
+   "id": "275",
+   "name": "Permission Issues",
+   "summary": "Weaknesses in this category are related to improper assignment or handling of permissions."
+  },
+  {
+   "id": "465",
+   "name": "Pointer Issues",
+   "summary": "Weaknesses in this category are related to improper handling of pointers."
+  },
+  {
+   "id": "265",
+   "name": "Privilege Issues",
+   "summary": "Weaknesses in this category occur with improper handling, assignment, or management of privileges. A privilege is a property of an agent, such as a user. It lets the agent do things that are not ordinarily allowed. For example, there are privileges which allow an agent to perform maintenance functions such as restart a computer."
+  },
+  {
+   "id": "1213",
+   "name": "Random Number Issues",
+   "summary": "Weaknesses in this category are related to a software system's random number generation."
+  },
+  {
+   "id": "411",
+   "name": "Resource Locking Problems",
+   "summary": "Weaknesses in this category are related to improper handling of locks that are used to control access to resources."
+  },
+  {
+   "id": "399",
+   "name": "Resource Management Errors",
+   "summary": "Weaknesses in this category are related to improper management of system resources."
+  },
+  {
+   "id": "387",
+   "name": "Signal Errors",
+   "summary": "Weaknesses in this category are related to the improper handling of signals."
+  },
+  {
+   "id": "371",
+   "name": "State Issues",
+   "summary": "Weaknesses in this category are related to improper management of system state."
+  },
+  {
+   "id": "133",
+   "name": "String Errors",
+   "summary": "Weaknesses in this category are related to the creation and modification of strings."
+  },
+  {
+   "id": "136",
+   "name": "Type Errors",
+   "summary": "Weaknesses in this category are caused by improper data type transformation or improper handling of multiple data types."
+  },
+  {
+   "id": "355",
+   "name": "User Interface Security Issues",
+   "summary": "Weaknesses in this category are related to or introduced in the User Interface (UI)."
+  },
+  {
+   "id": "1217",
+   "name": "User Session Errors",
+   "summary": "Weaknesses in this category are related to session management. Frequently these deal with the information or status about each user and their access rights for the duration of multiple requests. The weaknesses in this category could lead to a degradation of the quality of session management if they are not addressed."
+  },
+  {
+   "id": "other",
+   "name": "Other",
+   "summary": ""
+  }
+ ]
+}

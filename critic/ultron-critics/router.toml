@@ -1,0 +1,50 @@
+version = 1
+fallback_domain = "code"
+min_techniques = 2
+max_techniques = 4
+always = ["DevilsAdvocate"]
+
+[domains.architecture]
+techniques = ["DevilsAdvocate", "PreMortem", "StressTest", "FirstPrinciples"]
+[domains.code]
+techniques = ["DevilsAdvocate", "EdgeCaseFuzzing", "RedTeam", "Scamper"]
+[domains.uiux]
+techniques = ["DevilsAdvocate", "SixHats", "Rolestorming"]
+[domains.prompt-agent]
+techniques = ["DevilsAdvocate", "RedTeam", "PreMortem"]
+[domains.business]
+techniques = ["DevilsAdvocate", "WizardOfOz", "SixHats"]
+
+[additions]
+milestone = "ReversePrdAudit"
+domain_detail = "DomainExpert"
+
+# Rule order: the lowest priority number wins. The order goes from the
+# strongest signal to the weakest one, and from the narrow domain to the wide one.
+# 10 uiux: a file suffix is exact. A .tsx or .css file is a screen, whatever the text says.
+# 20 prompt-agent: narrower than architecture. A prompt or agent document in a docs
+#    folder must be judged as a prompt, so this rule comes before architecture.
+# 30 architecture: folder names and phrases that point to a design document.
+# 40 business: content words only, so it is the weakest signal and comes last.
+# code has no rule. It is the fallback_domain.
+[[rules]]
+priority = 10
+domain = "uiux"
+path_suffix = [".tsx", ".jsx", ".vue", ".svelte", ".css", ".scss", ".html"]
+
+[[rules]]
+priority = 20
+domain = "prompt-agent"
+path_contains = ["prompt", "agent", "skill", "system-instruction"]
+content_words = ["system prompt", "prompt injection", "tool call", "agent loop", "few-shot"]
+
+[[rules]]
+priority = 30
+domain = "architecture"
+path_contains = ["docs", "design", "architecture", "adr", "prd", "rfc"]
+content_words = ["system architecture", "architecture decision", "design document", "data flow", "component diagram"]
+
+[[rules]]
+priority = 40
+domain = "business"
+content_words = ["business plan", "business model", "revenue", "pricing", "go-to-market", "market size", "customer segment"]
