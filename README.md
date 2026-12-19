@@ -1,6 +1,12 @@
 # character-forge
 
-그림 한 장에서 말하고 움직이는 3D 캐릭터를 AI 에이전트와 함께 만드는 작업 절차입니다. 단계마다 자동 검사, 다른 계열 AI의 비평, 사람의 승인을 거칩니다. 사람이 승인해야 다음 단계로 넘어갑니다.
+**내 캐릭터 시트 이미지를 넣으면, AI 에이전트가 움직이고 말하는 3D 모델로 만들어 줍니다.** 단계마다 자동 검사, 다른 계열 AI의 비평, 사람의 승인을 거칩니다. 사람이 승인해야 다음 단계로 넘어갑니다.
+
+| 넣는 것: 캐릭터 시트 | 나오는 것: 3D 모델 | 움직임과 말하기 |
+|---|---|---|
+| <img src="examples/voidy/media/concept-sprite.webp" width="220" alt="입력한 2D 캐릭터 그림"> | <img src="examples/voidy/media/fur-render.jpg" width="220" alt="만들어진 3D 털 인형 렌더"> | [동작 영상](examples/voidy/media/acting.mp4) · [말하기 영상](examples/voidy/media/speech.mp4) |
+
+위 결과는 이 절차로 만든 예시(VOIDLIGHT의 캐릭터 보이디)입니다. **이 저장소는 보이디 3D 모델을 나눠 주지 않습니다.** 모델 파일은 들어 있지 않고, 예시 그림과 영상은 결과를 보여 주는 용도로만 넣었습니다. 여러분의 캐릭터 시트를 넣으면 여러분의 캐릭터가 나옵니다.
 
 [English summary](#english)
 
@@ -28,7 +34,7 @@ flowchart LR
 | [`critic/`](critic) | 작업한 AI와 다른 계열의 모델이 결과를 채점하는 MCP 서버(ULTRON)입니다. |
 | [`docs/TOOLS.md`](docs/TOOLS.md) | 실제 제작에서 도구마다 무엇을 했는지 적었습니다. Blender, Tripo3D, SAM 2.1, MuJoCo, 계획만 하고 하지 않은 Unreal Engine까지 포함합니다. |
 | [`docs/LESSONS.md`](docs/LESSONS.md) | 실패할 때마다 만든 검사 18가지입니다. |
-| [`examples/voidy/`](examples/voidy) | 브랜드 캐릭터 보이디의 실제 렌더와 검수판 예시입니다. |
+| [`examples/voidy/`](examples/voidy) | 결과 예시입니다. 보이디의 렌더 사진과 영상, 검수판 견본만 있고 3D 모델 파일은 없습니다. |
 
 ## 어떻게 만들어졌나
 
@@ -43,20 +49,20 @@ flowchart LR
 필요한 것: Python 3.10 이상, Blender 4.2 이상(`blender` 명령), ffmpeg. 비평 서버를 쓰려면 Rust 1.97과 Node.js가 더 필요합니다.
 
 ```bash
-git clone https://github.com/OWNER/character-forge.git
+git clone https://github.com/grow1023/character-forge.git
 cd character-forge
 
 # 1. 검사 도구가 이 컴퓨터에서 동작하는지 확인합니다 (Blender로 작은 시험 모델을 만들어 검사)
 bash checks/tests/test_checks.sh
 
-# 2. 보이디 예시 검수판을 만들어 엽니다
+# 2. 검수판이 어떻게 생겼는지 견본으로 봅니다 (보이디 예시)
 python3 review/make_board.py examples/voidy/stages.json
 open examples/voidy/board.html        # Windows: start, Linux: xdg-open
 ```
 
-에이전트에게는 이렇게 말하면 됩니다.
+그다음 내 캐릭터 시트를 준비합니다. 정면 그림 한 장이면 시작할 수 있고, 정면·옆면·뒷면을 한 장에 그린 시트가 있으면 4방향 그림 단계를 건너뜁니다. 직접 그렸거나 쓸 권리가 있는 그림이어야 합니다. 에이전트에게는 이렇게 말하면 됩니다.
 
-> character-forge의 SKILL.md를 읽고, 이 그림(`my-character.png`)으로 1단계부터 시작해 줘. 단계가 끝날 때마다 검수판을 만들고 멈춰.
+> character-forge의 SKILL.md를 읽고, 내 캐릭터 시트(`my-character-sheet.png`)로 1단계부터 시작해 줘. 단계가 끝날 때마다 검수판을 만들고 멈춰.
 
 에이전트가 검수판(`RUN/board.html`)을 만들고 멈추면, 열어서 단계마다 결정하고 “결정 내보내기”를 누릅니다. 받은 `decisions.json`을 같은 폴더에 두고 “이어서 해 줘”라고 하면 승인한 단계는 다음으로 넘어가고, 반려한 단계는 메모대로 다시 합니다.
 
@@ -72,11 +78,13 @@ Tripo3D, 이미지 생성, 음성 생성은 유료 서비스입니다. `SKILL.md
 
 ## License
 
-코드는 MIT 라이선스입니다. `examples/voidy/`의 보이디 그림과 영상은 VOIDLIGHT의 브랜드 캐릭터이며 예시 확인용으로만 쓸 수 있습니다([examples/voidy/LICENSE.md](examples/voidy/LICENSE.md)).
+코드는 MIT 라이선스입니다. 보이디는 VOIDLIGHT의 브랜드 캐릭터이며 MIT 라이선스에 포함되지 않습니다. `examples/voidy/`의 그림과 영상은 결과를 보여 주는 용도로만 넣었으며, 입력 그림이나 다른 작업의 소재로 쓸 수 없습니다([examples/voidy/LICENSE.md](examples/voidy/LICENSE.md)).
 
 ---
 
 ## English
+
+**Give it your character sheet image; an AI agent turns it into a rigged, speaking 3D model.** The Voidy pictures above are an example result only. This repository does not distribute the Voidy 3D model, and the example media may not be used as input or reused.
 
 character-forge is a workflow for building a rigged, speaking 3D character from one image with an AI agent (Claude Code, Codex, or similar). Each stage ends with automatic checks, a critique by a model from a different family, and a human decision on a local review board. The agent stops after every stage and continues only from the human's `decisions.json`.
 

@@ -1,7 +1,7 @@
 {
   "character": "Voidy",
   "run": "example-2026-12-15",
-  "note": "Example only. The media are real Voidy renders. The checks below are the ones this run would record; the example does not re-run them.",
+  "note": "Example board only. The media show a real Voidy result; the Voidy model is not included and the media may not be used as input. The checks below are the ones this run would record; the example does not re-run them.",
   "stages": [
     {
       "id": "concept",

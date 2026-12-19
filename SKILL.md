@@ -15,8 +15,9 @@ A person makes the final decision at the end of every stage. You do not skip tha
 3. Ask before each paid call (Tripo3D, image generation, voice generation). State the service, the number of calls, and the cost if you know it. Do not reuse an earlier approval for a new call.
 4. Never write an API key into a file, a log, or `stages.json`. Read keys from environment variables only.
 5. Use only art that the person owns or has the right to use. If the character belongs to a company (a film, a game), tell the person before you start.
-6. A check that passes proves only what the check measures. Write what you did not check in the stage's `ask` text.
-7. Read `docs/LESSONS.md` before stage 3. Most failures there happen in motion, not at rest.
+6. The files in `examples/voidy/` show an example result only. Never use them as input, and never copy them into a run.
+7. A check that passes proves only what the check measures. Write what you did not check in the stage's `ask` text.
+8. Read `docs/LESSONS.md` before stage 3. Most failures there happen in motion, not at rest.
 
 ## Stages
 
@@ -26,7 +27,7 @@ A person makes the final decision at the end of every stage. You do not skip tha
 
 | # | Stage | Do | Tool choices (pick what the person has) | Checks before review |
 |---|---|---|---|---|
-| 1 | concept | Get one front image of the character on a plain background. | The person's art, or an image model if approved | The image is front-facing and the whole character is visible. |
+| 1 | concept | Get the person's character sheet: one front image, or a sheet with front, side, and back views, on a plain background. If the sheet already has matching views, skip stage 2. | The person's own art, or an image model if approved | The whole character is visible. The person owns the art or has the right to use it. |
 | 2 | views | Make front, left, right, and back views that match the concept. | An image model (Gemini image, GPT image), or the person draws them | Same proportions and colors in all four views. Show them side by side. |
 | 3 | mesh | Make a 3D mesh from the views. | Tripo3D (image to 3D, part generation), another image-to-3D service, or Blender by hand | `python3 checks/glb_inspect.py MODEL.glb --max-tris 200000` |
 | 4 | cleanup | Split parts that must move (jaw, eyelids, arms). Reduce faces. Unfold UVs. Bake textures. | Blender. SAM 2.1 masks can split a part that the generator kept as one piece. | Render front and side with the same camera. No holes, no floating pieces (LESSONS 1–3). Bake large textures in tiles (LESSONS 12). |
