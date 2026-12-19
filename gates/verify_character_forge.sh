@@ -61,11 +61,12 @@ fi
 if [ "${1:-}" = "--skip-cargo" ]; then
   echo "SKIP[critic] --skip-cargo given; the critic was not tested in this run"
 elif command -v cargo >/dev/null 2>&1; then
-  case "$root" in *:*) fail critic "path contains ':' and cargo cannot build there" "Make a link without ':' (ln -s \"$root\" ~/character-forge) and run the gate from it.";;
-  *) out=$(cd critic/ultron-core && cargo test --release 2>&1); c=$?
-     n=$(echo "$out" | grep -E '^test result' | awk '{p+=$4} END {print p+0}')
-     [ $c -eq 0 ] && pass critic "$n tests passed" || fail critic "$(echo "$out" | grep -E 'FAILED|panicked|^error' | head -3)" "Run: cd critic/ultron-core && cargo test --release";;
-  esac
+  # cargo cannot build under a path that contains ':'. Build through a link without one.
+  build="$root"
+  case "$root" in *:*) build="$tmp/repo"; ln -s "$root" "$build";; esac
+  out=$(cd "$build/critic/ultron-core" && CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$HOME/.cache/character-forge-target}" cargo test --release 2>&1); c=$?
+  n=$(echo "$out" | grep -E '^test result' | awk '{p+=$4} END {print p+0}')
+  [ $c -eq 0 ] && pass critic "$n tests passed" || fail critic "$(echo "$out" | grep -E 'FAILED|panicked|^error' | head -3)" "Run: cd critic/ultron-core && cargo test --release"
 else
   fail critic "cargo not on PATH" "Install Rust (rustup) or run with --skip-cargo to test the rest."
 fi
